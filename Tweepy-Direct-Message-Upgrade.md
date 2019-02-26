@@ -3,6 +3,9 @@
 
 ## Setup 
 ```python
+import tweepy
+from tweepy import OAuthHandler
+
 API_KEY = 'xxxxxxxxxx'
 API_SECRET = 'xxxxxxxxxx'
 ACCESS_TOKEN = 'xxxxxxxxxx'
