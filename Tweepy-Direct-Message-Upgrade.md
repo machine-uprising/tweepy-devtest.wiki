@@ -19,6 +19,9 @@ api = tweepy.API(auth_handler=auth)
 ```python
 messages = list()
 messages = api.direct_messages(count=5)
+
+for message in messages:
+    print(message._json)
 ```
 
 ## Get Direct Messages (using Cursor)
@@ -31,6 +34,8 @@ for message in tweepy.Cursor(api.direct_messages).items(5):
 recipient_id = '<enter twitter id of recipient>'
 message_text = '<enter message text>'
 message = api.send_direct_message(recipient_id, text)
+
+print(message._json)
 ```
 
 ## Send Direct Message - with Quick Reply Options
