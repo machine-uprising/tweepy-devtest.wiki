@@ -1,7 +1,16 @@
 # Tweepy Async Media Upload 
 
+The Twitter API now has a async media upload endpoint that is required usage for uploading media to attach to direct messages. It can also be used to upload media for status updates but this is not yet a mandatory requirement. The tested code for implementing the async media upload endpoint in Tweepy can be found in the 'direct_messages' branch of my fork of Tweepy here -> [direct_messages branch of Tweepy](https://github.com/machine-uprising/tweepy/tree/direct_messages).
+
+Info about the async media upload process can be found in the Twitter API docs here -> https://developer.twitter.com/en/docs/media/upload-media/overview
+
+Below is an example of using the async media upload in Tweepy
+
 ## Setup
 ```python
+import tweepy
+from tweepy import OAuthHandler
+
 API_KEY = 'xxxxxxxxxxx'
 API_SECRET = 'xxxxxxxxxxx'
 ACCESS_TOKEN = 'xxxxxxxxxxx'
