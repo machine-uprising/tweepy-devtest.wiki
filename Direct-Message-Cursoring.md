@@ -1,0 +1,156 @@
+The new Twitter API endpoint for reading Direct Messages introduced a new cursoring style that is different to standard Twitter API cursoring. The standard Twitter cursor method is a next_cursor, previous_cursor method to allow forward and backward cursor movements.
+
+The Direct Message cursor style only allows forward cursoring through messages. Is it not possible to go back or use a prev_cursor option.
+
+When using cursoring to retrieve direct messages [api.py - direct_messages()] the process will fail with the existing Tweepy cursoring structure because this Twitter endpoint for direct messages does not accept a "cursor=-1" parameter. 
+
+**Current Cursor Handling in cursors.py**
+```python
+#cursors.py
+CursorIterator(object):
+    def __init__():
+        ...
+        self.next_cursor = start_cursor or -1
+        ...
+    def next(self):
+        if self.next_cursor == 0 or (self.limit and self.num_tweets == self.limit):
+            raise StopIteration
+        data, cursors = self.method(cursor=self.next_cursor,*self.args,**self.kargs)
+        ...
+    ...
+```
+The twitter endpoint for getting direct messages is **/1.1/direct_messages/events/list.json**
+The docs show that cursor is an optional parameter but unlike other cursor-able endpoints it will not accept the "-1" value to being cursoring. Using the "-1" value results in a Twitter error response of:
+**{"errors":[{"code":214,"message":"invalid cursor"}]}**
+
+The direct message endpoint also does not return the standard cursor response containing:
+[next_cursor,next_cursor_str,prev_cursor,prev_cursor_str]
+It only returns a "next_cursor" value that is string data, not a numeric cursor iterator. See example below from https://developer.twitter.com/en/docs/direct-messages/sending-and-receiving/api-reference/list-events
+```python 
+{
+  "next_cursor": "AB345dkfC",
+  "events": [
+    { "id": "110", "created_timestamp": "5300", ... },
+    { "id": "109", "created_timestamp": "5200", ... },
+    { "id": "108", "created_timestamp": "5200", ... },
+    { "id": "107", "created_timestamp": "5200", ... },
+    { "id": "106", "created_timestamp": "5100", ... },
+    { "id": "105", "created_timestamp": "5100", ... },
+    ...
+  ]
+}
+```
+
+## Steps to resolve Cursoring for Direct Message endpoint
+On the first execution of a direct message cursor the cursor parameter cannot be sent as a session.param value because it will cause the API request to fail. JsonParser expects to find 'cursor' in session.params to identify that cursoring is active. See below.
+```python
+#parser.py
+class JSONParser(Parser):
+    ...
+    def parse(self, method, payload):
+        ...
+        needs_cursors = 'cursor' in method.session.params
+        ...
+```
+Twitter API will not accept the 'cursor=-1' parameter so a workaround is required to enable direct messaging cursor and minimising impact on existing functionality. 
+
+## Proposed solution for Direct Message Cursor
+### 1. Add a new parameter 'dmcursor=True' to direct_messages() in api.py
+```python
+#api.py
+    @property
+    def direct_messages(self):
+        ...
+        return bind_api(
+            api=self,
+            ...
+            dmcursor=True
+        )
+```
+
+### 2. Add a catcher to binder.py to push 'dmcursor' into _call. 
+This is immediately before **return _call** at the end of binder.py 
+```python
+    if APIMethod.dmcursor \
+        and 'cursor' in APIMethod.allowed_param:
+        _call.dmcursor = True
+    else:
+        _call.dmcursor = False
+```
+
+### 3. Modify the **Cursor** object to identify the dmcursor special case.
+This required creating a separate instance of **CursorIterator** to handle direct message cursoring. New instance is called **DmCursorIterator**
+```python
+class Cursor(object):
+    """Pagination helper class"""
+    def __init__(self, method, *args, **kargs):
+        if hasattr(method, 'pagination_mode'):
+            if method.pagination_mode == 'cursor':
+                if method.dmcursor:
+                    self.iterator = DmCursorIterator(method,args,kargs)
+                else:
+                    self.iterator = CursorIterator(method, args, kargs)
+            elif method.pagination_mode == 'id':
+                self.iterator = IdIterator(method, args, kargs)
+
+```
+### 4. Modify **next()** in **DmCursorIterator to handle cursoring 
+```python
+class DmCursorIterator(BaseIterator):
+    ...
+    def next()
+        ...
+        if self.next_cursor == -1:
+            self.kargs.update({'dmcursor':'active'})
+            data, cursors = self.method(*self.args,**self.kargs)
+        else:
+            data, cursors = self.method(cursor=self.next_cursor,*self.args,**self.kargs)
+        ...
+```
+Now if the self.next_cursor value equals -1 the cursor parameter is excluded to avoid Twitter's invalid cursor error.
+The modified **next()** function also adds {'dmcursor':'active'} to the kargs that are return to **binder.py-_call(...)**
+
+### 5. Modify **_call(*args,**kwargs)** in binder.py
+```python
+#binder.py
+def _call(*args, **kwargs):
+    dmcursor = kwargs.get('dmcursor',None)
+    method = APIMethod(args, kwargs)
+    if dmcursor:
+        method.session.headers['tweepy_dmcursor'] = dmcursor
+    if kwargs.get('create'):
+        return method
+    else:
+        return method.execute()
+```
+The added code checks if 'dmcursor' exists in the kwargs being passed into _call(). If it does exist is creates a session.headers entry as **'tweepy_dmcursor' = dmcursor**.
+
+### 6. Modify JsonParser in parsers.py
+```python
+#parser.py
+class JSONParser(Parser):
+    ...
+    def parse(self, method, payload):
+        ...
+        needs_cursors = 'cursor' in method.session.params or \
+                        'tweepy_dmcursor' in method.session.headers
+
+        if needs_cursors and isinstance(json, dict) \
+                and 'previous_cursor' in json \
+                and 'next_cursor' in json:
+            cursors = json['previous_cursor'], json['next_cursor']
+            return json, cursors
+        elif needs_cursors and isinstance(json, dict) \
+               and 'next_cursor' in json \
+               and 'previous_cursor' not in json:
+            cursors = None, json['next_cursor']
+            return json, cursors
+        else:
+            return json
+        ...
+```
+The **needs_cursor** check now also looks for the 'tweepy_dmcursor' entry in the session.headers to check if cursoring is active. There is also now an **elif** check because the direct message endpoint never returns a 'prev_cursor'. To handle the missing 'prev_cursor' and dummy **None** prev_cursor is created. 
+
+This now lets cursoring work for direct messages! The implementation should also be easy to manage and switch-off if Twitter decide to migrate direct message cursoring to be inline with the "default" cursor method.
+
+Any thoughts or suggestions more than welcome.
