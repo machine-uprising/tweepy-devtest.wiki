@@ -99,7 +99,7 @@ print(message._json)
 
 ## Send Direct Message - with Media Upload Async
 ```python
-media_filename = r"<path to media>.jpg"
+media_filename = r"<path to media>"
 media_category = 'dm_image'
 
 upload_media = {
@@ -117,4 +117,5 @@ message = api.send_direct_message(recipient_id=recipient_id, message_text=messag
 print(message._json)
 ```
 
-
+## Combine Media with Quick Reply Options
+It is possible to send direct messages that show a media file (image, gif, video) with the quick reply options. Just add both the media file and the quick reply style (options, call to action buttons) to the kwargs.
