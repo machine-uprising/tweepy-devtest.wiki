@@ -98,9 +98,13 @@ message._json
 
 
 ## Direct Message with media and Quick Reply Options
+** NOTE: **
+To test a Direct Message with media you will need a media file (gif, jpg, png, mp4)
+You will also need to enter the 'media category' [dm_image, dm_gif, dm_video] depending on the media type your are using**
+
 ```python
-media_filename = r"C:\DevHome\GitClones\tweepy-devtest\dm_testing\test_media\giphy-winking-smiley.gif"
-media_category = 'dm_gif'
+media_filename = r"<enter filename and path of media file>"
+media_category = '<enter media category>'
 
 upload_async_kwargs = {
     'media_filename':media_filename,
