@@ -56,7 +56,9 @@ except tweepy.TweepError as te:
 message._json
 ```
 
-<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20Options.jpg" height="50%" width="50%" alt="Tweepy Direct Message with Quick Reply Options">
+This is how the message will appear to the recipient. 
+
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20Options.jpg" height="75%" width="75%" alt="Tweepy Direct Message with Quick Reply Options">
 
 
 ## Direct Message with Call to Action buttons
@@ -96,7 +98,10 @@ except tweepy.TweepError as te:
 
 message._json
 ```
-<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20CTAs.jpg" height="50%" width="50%" alt="Tweepy Direct Message with Quick Reply Call To Action buttons">
+
+This is how the message will appear to the recipient.
+
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20CTAs.jpg" height="75%" width="75%" alt="Tweepy Direct Message with Quick Reply Call To Action buttons">
 
 
 ## Direct Message with media and Quick Reply Options
@@ -146,7 +151,9 @@ except tweepy.TweepError as te:
     print(te)
 ```
 
-<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20Options%20with%20Media.jpg" height="50%" width="50%" alt="Tweepy Direct Message with media and Quick Reply Options">
+The message will look like this to the recipient. 
+
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20Options%20with%20Media.jpg" height="75%" width="75%" alt="Tweepy Direct Message with media and Quick Reply Options">
 
 
 ## Welcome Message with Call To Action buttons
@@ -224,7 +231,8 @@ print(new_wm_rule)
  'welcome_message_id': '1234567890'}
 ```
 
-<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Welcome%20Message%20with%20Quick%20Reply%20Options.jpg" height="50%" width="50%" alt="Tweepy Welcome Message with Quick Reply Options">
+This is how the Welcome Message will appear to the user when they want to send you a direct message.
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Welcome%20Message%20with%20Quick%20Reply%20Options.jpg" height="75%" width="75%" alt="Tweepy Welcome Message with Quick Reply Options">
 
 
 
