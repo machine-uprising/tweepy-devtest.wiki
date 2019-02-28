@@ -16,6 +16,7 @@ api = tweepy.API(auth_handler=auth)
 
 
 ## Direct Message with Quick Reply Options
+Refer to https://developer.twitter.com/en/docs/direct-messages/quick-replies/api-reference/options for more information about quick reply options.
 ```python
 quick_reply = {
     "type":"options",
@@ -59,6 +60,7 @@ message._json
 
 
 ## Direct Message with Call to Action buttons
+Refer to https://developer.twitter.com/en/docs/direct-messages/buttons/api-reference/buttons for more info about Call to Action buttons. 
 ```python
 ctas = [
     {
@@ -98,9 +100,9 @@ message._json
 
 
 ## Direct Message with media and Quick Reply Options
-** NOTE: **
+**NOTE:**
 To test a Direct Message with media you will need a media file (gif, jpg, png, mp4)
-You will also need to enter the 'media category' [dm_image, dm_gif, dm_video] depending on the media type your are using**
+You will also need to enter the 'media category' [dm_image, dm_gif, dm_video] depending on the media type your are using
 
 ```python
 media_filename = r"<enter filename and path of media file>"
@@ -151,6 +153,7 @@ except tweepy.TweepError as te:
 Welcome messages can be created so that when a user starts a conversation with you by direct message they will automatically receive a message to welcome them.
 
 ### Create a new Welcome Message
+Refer to https://developer.twitter.com/en/docs/direct-messages/welcome-messages/overview for more information about Welcome Messages.
 ```python 
 wm_name = 'Welcome Message with CTAs'
 wm_text = 'Hi! Thanks for stopping by. Check out some links.'
