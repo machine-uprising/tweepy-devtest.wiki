@@ -232,6 +232,7 @@ print(new_wm_rule)
 ```
 
 This is how the Welcome Message will appear to the user when they want to send you a direct message.
+
 <img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Welcome%20Message%20with%20Quick%20Reply%20Options.jpg" height="75%" width="75%" alt="Tweepy Welcome Message with Quick Reply Options">
 
 
