@@ -1,8 +1,8 @@
 Some notes and examples from upgrading Tweepy to handle the new Twitter API endpoints for Direct Messages, Quick Replies, and Welcome Messages.
 
-[Examples of Direct Messages with Quick Reply options and Welcome Messages](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-with-Quick-Replies-and-Welcome-Messages)
-
 [Tweepy Direct Message Upgraded](https://github.com/machine-uprising/tweepy-devtest/wiki/Tweepy-Direct-Message-Upgrade)
+
+[Examples of Direct Messages with Quick Reply options and Welcome Messages](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-with-Quick-Replies-and-Welcome-Messages)
 
 [Tweepy Direct Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-Cursoring)
 
