@@ -41,7 +41,7 @@ It only returns a "next_cursor" value that is string data, not a numeric cursor 
 }
 ```
 
-## Steps to resolve Cursoring for Direct Message endpoint
+## Steps to implement Cursoring for Direct Message endpoints
 On the first execution of a direct message cursor the cursor parameter cannot be sent as a session.param value because it will cause the API request to fail. JsonParser expects to find 'cursor' in session.params to identify that cursoring is active. See below.
 ```python
 #parser.py
@@ -54,8 +54,9 @@ class JSONParser(Parser):
 ```
 Twitter API will not accept the 'cursor=-1' parameter so a workaround is required to enable direct messaging cursor and minimising impact on existing functionality. 
 
-## Proposed solution for Direct Message Cursor
 ### 1. Add a new parameter 'dmcursor=True' to direct_messages() in api.py
+The dmcursor parameter is used to notify bind_api() that the direct message cursoring style is required for the request.
+
 ```python
 #api.py
     @property
@@ -69,13 +70,51 @@ Twitter API will not accept the 'cursor=-1' parameter so a workaround is require
 ```
 
 ### 2. Add a catcher to binder.py to push 'dmcursor' into _call. 
-This is immediately before **return _call** at the end of binder.py 
+Cursors are currently handled in binder.py using the 'pagination_mode' that is attached to the _call function. This code is shown below. 
 ```python
+#binder.py
+    # Set pagination mode
+    if 'cursor' in APIMethod.allowed_param:
+        _call.pagination_mode = 'cursor'
+    elif 'max_id' in APIMethod.allowed_param:
+        if 'since_id' in APIMethod.allowed_param:
+            _call.pagination_mode = 'id'
+    elif 'page' in APIMethod.allowed_param:
+        _call.pagination_mode = 'page'
+
+    return _call
+```
+
+Direct message cursoring uses the additional **dmcursor** parameter to identify the new iterator for direct message cursors. This is done by adding an additional parameter to the _call object. The below code block is insert directly before the **return _call** in binder.py
+
+```python
+#binder.py
     if APIMethod.dmcursor \
         and 'cursor' in APIMethod.allowed_param:
         _call.dmcursor = True
     else:
         _call.dmcursor = False
+```
+
+So the full cursor and pagination mode setup in binder.py is now. 
+```python
+#binder.py
+    # Set pagination mode
+    if 'cursor' in APIMethod.allowed_param:
+        _call.pagination_mode = 'cursor'
+    elif 'max_id' in APIMethod.allowed_param:
+        if 'since_id' in APIMethod.allowed_param:
+            _call.pagination_mode = 'id'
+    elif 'page' in APIMethod.allowed_param:
+        _call.pagination_mode = 'page'
+
+    if APIMethod.dmcursor \
+        and 'cursor' in APIMethod.allowed_param:
+        _call.dmcursor = True
+    else:
+        _call.dmcursor = False
+
+    return _call
 ```
 
 ### 3. Modify the **Cursor** object to identify the dmcursor special case.
