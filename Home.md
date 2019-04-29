@@ -1,15 +1,15 @@
 Some notes and examples from upgrading Tweepy to handle the new Twitter API endpoints for Direct Messages, Quick Replies, and Welcome Messages.
 
-[Tweepy Direct Message Upgraded](https://github.com/machine-uprising/tweepy-devtest/wiki/Tweepy-Direct-Message-Upgrade)
+[Direct Message Upgraded](https://github.com/machine-uprising/tweepy-devtest/wiki/Tweepy-Direct-Message-Upgrade)
 
-[Tweepy Direct Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-Cursoring)
+[Direct Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-Cursoring)
 
-[Tweepy Welcome Messages and Welcome Rules](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Messages-and-Welcome-Message-Rules-(including-Quick-Replies,-Call-to-Action-buttons,-and-Media))
+[Welcome Messages and Welcome Rules](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Messages-and-Welcome-Message-Rules-(including-Quick-Replies,-Call-to-Action-buttons,-and-Media))
 
-[Tweepy Welcome Message Updates](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Message-Updates)
+[Welcome Message Updates](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Message-Updates)
 
-[Tweepy Welcome Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Message-Cursoring)
+[Welcome Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Message-Cursoring)
 
-[Tweepy Async Media Upload](https://github.com/machine-uprising/tweepy-devtest/wiki/Tweepy-Async-Media-Upload)
+[Async Media Upload](https://github.com/machine-uprising/tweepy-devtest/wiki/Tweepy-Async-Media-Upload)
 
 [Twitter Error Codes returned by TweepError](https://github.com/machine-uprising/tweepy-devtest/wiki/Twitter-Error-Codes-and-Messages-return-by-TweepyError)
