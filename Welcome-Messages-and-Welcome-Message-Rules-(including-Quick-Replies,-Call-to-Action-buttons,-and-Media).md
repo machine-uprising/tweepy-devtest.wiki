@@ -16,7 +16,12 @@ api = tweepy.API(auth_handler=auth)
 
 ## Standard Welcome Message
 A standard welcome message only includes the 'text' of the message and an optional 'name' for the welcome message. 
+```python
+wm_name = 'Welcome Message with CTAs'
+wm_text = 'Hi! Thanks for stopping by. Check out some links.'
 
+welcome_message = api.new_welcome_message(name=wm_name,text=wm_text)
+```
 ## Welcome Message with Call To Action buttons
 Welcome messages can be created so that when a user starts a conversation with you by direct message they will automatically receive a message to welcome them.
 
