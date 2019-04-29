@@ -1,12 +1,10 @@
-(FYI - Twitter Cursoring is now Cursed)
-
 # Welcome Message Cursoring
 
 The new Twitter API endpoint for reading Welcome Messages introduced another new cursoring style that is different to standard Twitter API cursoring. The standard Twitter cursor method is a next_cursor, previous_cursor method to allow forward and backward cursor movements.
 
 The welcome message cursor style is almost identical to the Direct Message endpoint cursor style (refer to my [Direct Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-Cursoring/) wiki for info). The only difference is that the Welcome Message endpoint will only return a 'next_cursor' value when it is required. This again complicated the cursoring style in Tweepy and needed updates in Cursor.py 
 
-I suggest you read the Direct Message Cursor wikipage as the initial 5 steps for upgrading cursoring are the same between Direct Messages and Welcome Messages. The only additional change has been in the listed Step 6 of the updates made for Direct Messages. 
+Read the [Direct Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-Cursoring) wikipage as the initial 5 steps for upgrading cursoring are the same between Direct Messages and Welcome Messages. The only additional change has been in the listed Step 6 of the updates made for Direct Messages. 
 
 Step 6 in the upgrade process is now:
 
