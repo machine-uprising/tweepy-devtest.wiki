@@ -56,6 +56,8 @@ print(message._json)
 
 ## Send Direct Message - with Quick Reply Options
 Quick Reply Options are a button style that has been added to Direct Messages that allow the recipient of the message to simply click a button for a predefined response. 
+Read more about [Quick Reply Options](https://developer.twitter.com/en/docs/direct-messages/quick-replies/api-reference/options).
+
 ```python
 quick_reply = {
     "type":"options",
@@ -85,6 +87,8 @@ print(message._json)
 
 ## Send Direct Message - with Call To Action buttons
 Call To Action [cta] buttons have been added to Direct Messages allowing for direct messages to include hyperlinks to external content and sites. 
+Read more about [Call to Action Buttons](https://developer.twitter.com/en/docs/direct-messages/buttons/api-reference/buttons).
+
 ```python
 ctas = [
     {
