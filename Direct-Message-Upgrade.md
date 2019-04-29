@@ -133,6 +133,8 @@ This is how the message will appear to the recipient.
 
 
 ## Send Direct Message - with Media Upload Async
+To test a Direct Message with media you will need a media file (gif, jpg, png, mp4) You will also need to enter the 'media category' [dm_image, dm_gif, dm_video] depending on the media type your are using.
+
 ```python
 media_filename = r"<path to media>"
 media_category = 'dm_image'
