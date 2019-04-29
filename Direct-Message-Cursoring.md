@@ -122,6 +122,7 @@ Because the cursoring style for direct messages is different to the standard cur
 The **class Cursor(object)** is modified to identify when the "DmCursorIterator" is required by looking for "method.dmcursor".
 
 ```python
+#cursor.py
 class Cursor(object):
     """Pagination helper class"""
     def __init__(self, method, *args, **kargs):
@@ -141,6 +142,7 @@ The **DmCursorIterator** is initially a direct copy of the **CursorIterator** wh
 As mentioned about in the introduction, direct message cursors are different to the standard cursors in the Twitter API. Direct Message cursors have only a 'next_cursor' option whereas standard cursors have both a 'next_cursor' and 'prev_cursor' option. The 'next_cursor' value is also a string value instead of a numeric value. Another issue with direct message cursors is that an initial cursor value cannot be provided otherwise the Twitter API will error. The default 'next_cursor' value initialized in the DmCursorIterator is still -1 but when the next() function of the cursor is executed a check is made for 'next_cursor == -1' to add a new keyword argument to the method object. 
 
 ```python
+#cursor.py
 class DmCursorIterator(BaseIterator):
     ...
     def next()
