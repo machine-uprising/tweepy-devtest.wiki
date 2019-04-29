@@ -71,6 +71,11 @@ quick_reply = {
             "label":"Option 2",
             "description":"Description for Option 2",
             "metadata":"external_id_2"
+        },
+        {
+            "label":"Option 3",
+            "description":"Description for Option 3",
+            "metadata":"external_id_3"
         }
     ]
 }
@@ -78,12 +83,16 @@ quick_reply = {
 kwargs = dict()
 kwargs["quick_reply"] = quick_reply
 
-recipient_id = '<enter twitter id of recipient>'
-message_text = 'Test DM with Quick Reply Options'
-message = api.send_direct_message(user_id=recipient_id, text=message_text, **kwargs)
+recipient_id = '<enter recipient Twitter ID>'
+message_text = 'This is a Quick Reply message with Options. Select an option and the sender will receive it as a reply'
 
-print(message._json)
+message = api.send_direct_message(user_id=recipient_id, text=message_text, **kwargs)
 ```
+
+This is how the message will appear to the recipient. 
+
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20Options.jpg" height="75%" width="75%" alt="Tweepy Direct Message with Quick Reply Options">
+
 
 ## Send Direct Message - with Call To Action buttons
 Call To Action [cta] buttons have been added to Direct Messages allowing for direct messages to include hyperlinks to external content and sites. 
@@ -111,12 +120,14 @@ ctas = [
 kwargs = dict()
 kwargs["ctas"] = ctas
 
-recipient_id = '<enter twitter id of recipient>'
-message_text = 'Test DM with Call to Action buttons'
-message = api.send_direct_message(recipient_id=recipient_id, message_text=message_text, **kwargs)
+recipient_id = '<enter recipient Twitter ID>'
+message_text = 'This is a Quick Reply message with Call To Action buttons. Select a button to open the webpage.'
 
-print(message._json)
+message = api.send_direct_message(user_id=recipient_id, text=message_text, **kwargs)
 ```
+This is how the message will appear to the recipient.
+
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20CTAs.jpg" height="75%" width="75%" alt="Tweepy Direct Message with Quick Reply Call To Action buttons">
 
 
 ## Send Direct Message - with Media Upload Async
@@ -141,3 +152,47 @@ print(message._json)
 
 ## Combine Media with Quick Reply Options
 It is possible to send direct messages that show a media file (image, gif, video) with the quick reply options. Just add both the media file and the quick reply style (options, call to action buttons) to the kwargs.
+
+**NOTE:**
+To test a Direct Message with media you will need a media file (gif, jpg, png, mp4)
+You will also need to enter the 'media category' [dm_image, dm_gif, dm_video] depending on the media type your are using
+
+```python
+media_filename = r"<enter filename and path of media file>"
+media_category = '<enter media category>'
+
+upload_async_kwargs = {
+    'media_filename':media_filename,
+    'media_category':media_category
+}
+
+kwargs = dict()
+kwargs.update({"media_upload":upload_async_kwargs})
+
+quick_reply = {
+    "type":"options",
+    "options": [
+        {
+            "label":"Yes it is",
+            "description":"Yes the smiley face looks pretty happy",
+            "metadata":"external_id_1"
+        },
+        {
+            "label":"No not really",
+            "description":"No it doesn't look happy to me",
+            "metadata":"external_id_2"
+        }
+    ]
+}
+
+kwargs.update({"quick_reply":quick_reply})
+
+recipient_id = '<enter recipient Twitter ID'>'
+message_text = 'Does the smiley face look happy to you?'
+
+messages = api.send_direct_message(user_id=recipient_id, text=message_text, **kwargs)
+```
+
+The message will look like this to the recipient. 
+
+<img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Quick%20Reply%20Options%20with%20Media.jpg" height="75%" width="75%" alt="Tweepy Direct Message with media and Quick Reply Options">
