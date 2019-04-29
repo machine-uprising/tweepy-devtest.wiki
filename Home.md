@@ -2,8 +2,6 @@ Some notes and examples from upgrading Tweepy to handle the new Twitter API endp
 
 [Tweepy Direct Message Upgraded](https://github.com/machine-uprising/tweepy-devtest/wiki/Tweepy-Direct-Message-Upgrade)
 
-[Sending Direct Message (including Quick Replies, Call to Action buttons, and Media)](https://github.com/machine-uprising/tweepy-devtest/wiki/Sending-Direct-Message-(including-Quick-Replies,-Call-to-Action-buttons,-and-Media))
-
 [Tweepy Direct Message Cursoring](https://github.com/machine-uprising/tweepy-devtest/wiki/Direct-Message-Cursoring)
 
 [Tweepy Welcome Messages and Welcome Rules](https://github.com/machine-uprising/tweepy-devtest/wiki/Welcome-Messages-and-Welcome-Message-Rules-(including-Quick-Replies,-Call-to-Action-buttons,-and-Media))
