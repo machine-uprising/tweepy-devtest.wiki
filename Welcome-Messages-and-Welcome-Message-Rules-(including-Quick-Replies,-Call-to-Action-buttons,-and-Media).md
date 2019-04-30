@@ -88,6 +88,9 @@ Welcome messages can also be setup using image/video media in the same way as at
 Attaching media to welcome messages requires that the 'shared' property of the media be set to True. This has been configured inside the endpoints; **api.new_welcome_message()** and **api.welcome_message_update()**
 
 ### Create Welcome Message Rule
+Welcome Message Rules are required for the welcome message to be displayed to people who try to send a direct message to the user. It is possible to have multiple welcome messages created in the user's Twitter Profile but it is currently only possible to have one active welcome message. 
+
+To create a new welcome message rule you need to know the id number of the welcome message you want to use. 
 ```python
 welcome_message_id = '1234567890'
 new_wm_rule = api.new_welcome_message_rule(welcome_message_id=welcome_message_id)
@@ -104,3 +107,30 @@ print(new_wm_rule)
 This is how the Welcome Message will appear to the user when they want to send you a direct message.
 
 <img src="https://github.com/machine-uprising/tweepy-devtest/blob/master/dm_testing/images/Welcome%20Message%20with%20Quick%20Reply%20Options.jpg" height="75%" width="75%" alt="Tweepy Welcome Message with Quick Reply Options">
+
+If the user wants to change the active welcome message it is not possible to just add a new welcome message rule. Using the api.new_welcome_message_rule() when a rule is already active will result in an error being returned from the API. 
+```python
+tweepy.error.TweepError: [{'code': 214, 'message': 'user already has the max number of welcome message rules: 1'}]
+```
+
+To change the active welcome message the user first has to delete the current welcome message rule and then create a new welcome message rule. 
+
+### View Active Welcome Message Rule
+To see the active welcome message rule the user can use the api.welcome_message_rules() endpoint or the api.get_welcome_message_rule() if they know the 'id' value of the rule they are looking for.
+```python
+wm_rules = api.welcome_message_rules()
+for wmr in wm_rules:
+    print(wmr._json)
+```
+
+### Delete Welcome Message Rule
+```python
+welcome_message_id = '1234567890'
+del_wm_rule = api.delete_welcome_message_rule(id=welcome_message_id)
+
+print(del_wm_rule)
+```
+The destroy_welcome_message_rule() endpoint uses a 'DELETE' request. The Twitter API responds with a '204 No Content' for 'DELETE' requests. Therefore the model response for destroy_welcome_message_rule() is:
+```python
+WelcomeMessageRule(_api=<tweepy.api.API object at 0x0000024F778947F0>, _json={'Response 204': 'No Response Content'}, Response 204='No Response Content')
+```
